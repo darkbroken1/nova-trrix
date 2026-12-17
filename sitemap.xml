@@ -80,11 +80,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/contact.html"/>
   </url>
   <url>
-    <loc>https://novatrix.example/en/login.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/login.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/login.html"/>
-  </url>
-  <url>
     <loc>https://novatrix.example/en/pricing.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/pricing.html"/>

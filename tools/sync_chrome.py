@@ -159,6 +159,7 @@ FOOTER_AR = """<!-- FOOTER:START -->
     </div>
   </div>
 </footer>
+<script src="{r}assets/js/pointer-fx.js" defer></script>
 <!-- FOOTER:END -->"""
 
 FOOTER_EN = """<!-- FOOTER:START -->
@@ -204,6 +205,7 @@ FOOTER_EN = """<!-- FOOTER:START -->
     </div>
   </div>
 </footer>
+<script src="{r}assets/js/pointer-fx.js" defer></script>
 <!-- FOOTER:END -->"""
 
 NAV_KEYS = ["home", "products", "services", "pricing", "about", "contact", "login"]

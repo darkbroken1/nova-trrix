@@ -7,6 +7,31 @@
   doc.classList.add('js');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Shared form helpers ---------- */
+  var WA_NUMBER = '201018626507'; // TODO: Hossam — current placeholder WhatsApp number (also in the pages)
+
+  function toLatinDigits(s) {
+    return s.replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+            .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+  }
+  // Egyptian mobile: 01[0125]xxxxxxxx, also accepts +20 / 0020 / 20 prefixes, spaces and dashes.
+  function normalizePhone(raw) {
+    var d = toLatinDigits(raw || '').replace(/\D/g, '');
+    if (d.indexOf('0020') === 0) d = d.slice(4);
+    else if (d.indexOf('20') === 0 && d.length === 12) d = d.slice(2);
+    if (d.length === 10 && d.charAt(0) === '1') d = '0' + d;
+    return d;
+  }
+  function isEgyptianMobile(norm) { return /^01[0125]\d{8}$/.test(norm); }
+  function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+  function setFieldError(field, msg) {
+    var err = document.getElementById(field.id + '-error');
+    if (err) err.textContent = msg || '';
+    if (msg) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+  }
+
   /* ---------- Sticky header shrink ---------- */
   var header = document.querySelector('.site-header');
   function onScroll() {
@@ -262,7 +287,6 @@
     var statusErr = document.getElementById('form-error');
     var waFallback = document.getElementById('wa-fallback');
     var submitBtn = form.querySelector('[type="submit"]');
-    var WA_NUMBER = '201018626507'; // TODO: Hossam — current placeholder WhatsApp number (also in the pages)
 
     // Preselect the service from ?service=... (only if it's one of the options)
     var wanted = new URLSearchParams(window.location.search).get('service');
@@ -281,13 +305,13 @@
         box.hidden = !on;
         Array.prototype.forEach.call(box.querySelectorAll('input, select, textarea'), function (el) {
           el.disabled = !on;
-          if (!on) setError(el, '');
+          if (!on) setFieldError(el, '');
         });
       });
       Array.prototype.forEach.call(form.querySelectorAll('[data-optional-for]'), function (el) {
         var optional = el.getAttribute('data-optional-for') === v;
         el.required = !optional;
-        if (optional) setError(el, '');
+        if (optional) setFieldError(el, '');
         var label = form.querySelector('label[for="' + el.id + '"]');
         if (label) {
           var req = label.querySelector('.req'), opt = label.querySelector('.optional');
@@ -298,37 +322,17 @@
     }
     if (serviceSel) serviceSel.addEventListener('change', applyService);
 
-    function toLatinDigits(s) {
-      return s.replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
-              .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
-    }
-    // Egyptian mobile: 01[0125]xxxxxxxx, also accepts +20 / 0020 / 20 prefixes, spaces and dashes.
-    function normalizePhone(raw) {
-      var d = toLatinDigits(raw || '').replace(/\D/g, '');
-      if (d.indexOf('0020') === 0) d = d.slice(4);
-      else if (d.indexOf('20') === 0 && d.length === 12) d = d.slice(2);
-      if (d.length === 10 && d.charAt(0) === '1') d = '0' + d;
-      return d;
-    }
-    function isEgyptianMobile(norm) { return /^01[0125]\d{8}$/.test(norm); }
-
-    function setError(field, msg) {
-      var err = document.getElementById(field.id + '-error');
-      if (err) err.textContent = msg || '';
-      if (msg) field.setAttribute('aria-invalid', 'true');
-      else field.removeAttribute('aria-invalid');
-    }
     function validateField(field) {
       if (field.disabled) return true; // hidden part of the form
       var v = (field.value || '').trim();
-      if (field.required && !v) { setError(field, field.getAttribute('data-msg-required')); return false; }
+      if (field.required && !v) { setFieldError(field, field.getAttribute('data-msg-required')); return false; }
       if (v && field.name === 'phone' && !isEgyptianMobile(normalizePhone(v))) {
-        setError(field, field.getAttribute('data-msg-invalid')); return false;
+        setFieldError(field, field.getAttribute('data-msg-invalid')); return false;
       }
-      if (v && field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
-        setError(field, field.getAttribute('data-msg-invalid')); return false;
+      if (v && field.type === 'email' && !isEmail(v)) {
+        setFieldError(field, field.getAttribute('data-msg-invalid')); return false;
       }
-      setError(field, '');
+      setFieldError(field, '');
       return true;
     }
     var checked = Array.prototype.filter.call(form.elements, function (el) {
@@ -385,6 +389,65 @@
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
         .then(function (res) { if (res.ok) notifyN8n(data); done(res.ok); })
         .catch(function () { done(false); });
+    });
+  }
+
+  /* ---------- Client login form ----------
+     The portal sign-in service is not live yet: a valid submit reveals the "being prepared" note and
+     fills its WhatsApp button with the identifier the visitor typed. Validation and the password
+     show/hide toggle are fully client-side. */
+  var loginForm = document.querySelector('form[data-login-form]');
+  if (loginForm) {
+    loginForm.noValidate = true;
+    var loginInfo = document.getElementById('login-info');
+    var loginWa = document.getElementById('login-wa');
+    var loginId = loginForm.elements.identifier;
+    var loginPw = loginForm.elements.password;
+    var loginFields = [loginId, loginPw].filter(Boolean);
+
+    function validateLoginField(field) {
+      var v = (field.value || '').trim();
+      if (!v) { setFieldError(field, field.getAttribute('data-msg-required')); return false; }
+      if (field === loginId && !(isEmail(v) || isEgyptianMobile(normalizePhone(v)))) {
+        setFieldError(field, field.getAttribute('data-msg-invalid')); return false;
+      }
+      if (field === loginPw && v.length < 6) {
+        setFieldError(field, field.getAttribute('data-msg-short')); return false;
+      }
+      setFieldError(field, '');
+      return true;
+    }
+    loginFields.forEach(function (el) {
+      el.addEventListener('blur', function () { if (el.value.trim()) validateLoginField(el); });
+      el.addEventListener('input', function () { if (el.hasAttribute('aria-invalid')) validateLoginField(el); });
+    });
+
+    // Show / hide password (labels come from data-* attributes so both languages use this code)
+    Array.prototype.forEach.call(loginForm.querySelectorAll('[data-pw-toggle]'), function (btn) {
+      var target = document.getElementById(btn.getAttribute('data-pw-toggle'));
+      if (!target) return;
+      btn.addEventListener('click', function () {
+        var show = target.type === 'password';
+        target.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', String(show));
+        btn.setAttribute('aria-label', btn.getAttribute(show ? 'data-label-hide' : 'data-label-show'));
+        target.focus();
+      });
+    });
+
+    loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (loginInfo) loginInfo.hidden = true;
+      var firstBad = null;
+      loginFields.forEach(function (el) {
+        if (!validateLoginField(el) && !firstBad) firstBad = el;
+      });
+      if (firstBad) { firstBad.focus(); return; }
+      if (loginWa) {
+        var intro = loginWa.getAttribute('data-wa-template') || '';
+        loginWa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(intro + '\n' + loginId.value.trim());
+      }
+      if (loginInfo) { loginInfo.hidden = false; loginInfo.focus(); }
     });
   }
 
