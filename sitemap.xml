@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://novatrix.example/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/services.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/blog/automate-small-business.html</loc>
+  </url>
+  <url>
+    <loc>https://novatrix.example/blog/choose-pos-cafe-playstation.html</loc>
+  </url>
+  <url>
+    <loc>https://novatrix.example/blog/facebook-leads-follow-up.html</loc>
+  </url>
+  <url>
+    <loc>https://novatrix.example/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/blog/"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/products/cafepos.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/products/cafepos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/products/cafepos.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/products/excel-templates.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/products/excel-templates.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/products/excel-templates.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/products/playstation.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/products/playstation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/products/playstation.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/products/retail-pos.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/products/retail-pos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/products/retail-pos.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/products/sales-crm.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/products/sales-crm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/products/sales-crm.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/about.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/contact.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/login.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/login.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/login.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/pricing.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/services.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/blog/"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/products/cafepos.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/products/cafepos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/products/cafepos.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/products/excel-templates.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/products/excel-templates.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/products/excel-templates.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/products/playstation.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/products/playstation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/products/playstation.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/products/retail-pos.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/products/retail-pos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/products/retail-pos.html"/>
+  </url>
+  <url>
+    <loc>https://novatrix.example/en/products/sales-crm.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://novatrix.example/products/sales-crm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novatrix.example/en/products/sales-crm.html"/>
+  </url>
+</urlset>

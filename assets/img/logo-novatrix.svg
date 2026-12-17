@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 48" width="202" height="48" role="img" aria-label="Novatrix">
+  <title>Novatrix</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ddd6fe"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="46" height="46" rx="12" fill="url(#tile)"/>
+  <rect x="1.5" y="1.5" width="45" height="45" rx="11.5" fill="none" stroke="#ffffff" stroke-opacity=".25"/>
+  <path d="M14 35 L14 13 L19.5 13 L28.5 25.5 L28.5 13 L34 13 L34 35 L28.5 35 L19.5 22.5 L19.5 35 Z" fill="#ffffff"/>
+  <text x="60" y="34" textLength="138" lengthAdjust="spacingAndGlyphs" fill="url(#word)"
+        font-family="'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif" font-size="30" font-weight="700"
+        letter-spacing=".5">Novatrix</text>
+</svg>

@@ -1,0 +1,12 @@
+# kept on the laptop only
+_work/
+qa_screens/
+JARVIS_BUILD_*
+JARVIS_BUILD_ERRORS.txt
+TASK_*.md
+BUILD_PROGRESS_*.md
+*.log
+__pycache__/
+.env
+*.pem
+*.key

@@ -1,0 +1,58 @@
+# Netlify config for the Novatrix static site. No build step: the folder is published as-is.
+[build]
+  publish = "."
+  command = ""
+
+# Plain .html URLs (no "pretty URL" rewriting).
+[build.processing.html]
+  pretty_urls = false
+
+# The publish folder also holds helper scripts, QA screenshots and build reports.
+# They are not part of the site, so answer 404 for them.
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/qa_screens/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_work/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/JARVIS_*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/TASK_*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/BUILD_PROGRESS_*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/part2_runner.log"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
