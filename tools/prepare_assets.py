@@ -67,6 +67,21 @@ DEMO = [
 ]
 DEMO_MAX_BYTES = 200 * 1024
 
+# RetailPOS page gallery: QA screenshots from ../retail_pos (demo data only). Crops drop the
+# "no licence / trial mode" bar at the top, and dialogs are cut out of their dimmed background.
+# Shots with customer phone numbers or real brand names in the demo data are left out on purpose.
+RETAIL = PROJ / "retail_pos" / "qa_screens"
+RETAIL_DEMO = [
+    (RETAIL / "phase_a/supermarket_1366x768_01_pos_cart.png", "retail-pos", (0, 37, 1366, 768)),
+    (RETAIL / "phase_b2/supermarket_1366x768_07_pos_promotion.png", "retail-pos-promotion", (0, 37, 1366, 768)),
+    (RETAIL / "phase_b1/clothing_1366x768_16_pos_credit_pay.png", "retail-credit-pay", (253, 74, 1113, 694)),
+    (RETAIL / "phase_b2/supermarket_1366x768_01_promotions.png", "retail-promotions", (0, 37, 1366, 768)),
+    (RETAIL / "phase_b2/supermarket_1920x1080_06_price_list_editor.png", "retail-price-list", (530, 116, 1390, 964)),
+    (RETAIL / "phase_b1/clothing_1366x768_03_purchase_invoices.png", "retail-purchases", (0, 37, 1366, 768)),
+    (RETAIL / "phase_b2/supermarket_1366x768_11_expiry_batches.png", "retail-expiry", (0, 37, 1366, 690)),
+    (RETAIL / "phase_a/clothing_1366x768_07_labels_a4.png", "retail-labels", (0, 37, 1366, 700)),
+]
+
 
 def save_webp(im, dest, crop=None, max_w=1366):
     im = im.convert("RGB")
@@ -92,6 +107,13 @@ def save(im, dest, max_w=1600):
     return im.size
 
 
+def retail():
+    for src, name, crop in RETAIL_DEMO:
+        with Image.open(src) as im:
+            size, nbytes = save_webp(im, SITE / "assets/img/demo" / f"{name}.webp", crop)
+        print(f"demo/{name}.webp {size} {nbytes // 1024} KB")
+
+
 def main(demo_only=False):
     if not demo_only:
         for product, items in PICKS.items():
@@ -107,4 +129,8 @@ def main(demo_only=False):
 
 if __name__ == "__main__":
     import sys
-    main(demo_only="--demo" in sys.argv)
+    if "--retail" in sys.argv:   # only the RetailPOS gallery
+        retail()
+    else:
+        main(demo_only="--demo" in sys.argv)
+        retail()

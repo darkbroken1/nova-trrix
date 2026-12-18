@@ -62,7 +62,7 @@ HEADER_AR = """<!-- HEADER:START -->
           <li><a href="{p}products/cafepos.html#playstation"><span class="dm-icon" aria-hidden="true">🎮</span><span><strong>صالات البلايستيشن</strong><small>عدّاد لكل جهاز جوه CafePOS</small></span></a></li>
           <li><a href="{p}products/sales-crm.html"><span class="dm-icon" aria-hidden="true">📞</span><span><strong>Sales CRM</strong><small>للكول سنتر وفرق المبيعات</small></span></a></li>
           <li><a href="{p}products/excel-templates.html"><span class="dm-icon" aria-hidden="true">📊</span><span><strong>قوالب إكسل ACC30</strong><small>15 قالب محاسبة عربي وإنجليزي</small></span></a></li>
-          <li><a href="{p}products/retail-pos.html"><span class="dm-icon" aria-hidden="true">🛒</span><span><strong>كاشير المحلات</strong><small>قريباً — سجّل اهتمامك</small></span></a></li>
+          <li><a href="{p}products/retail-pos.html"><span class="dm-icon" aria-hidden="true">🛒</span><span><strong>كاشير المحلات</strong><small>للسوبر ماركت ومحلات الملابس</small></span></a></li>
         </ul>
       </li>
       <li><a href="{p}services.html"{a_services}>الخدمات</a></li>
@@ -98,7 +98,7 @@ HEADER_EN = """<!-- HEADER:START -->
           <li><a href="{p}products/cafepos.html#playstation"><span class="dm-icon" aria-hidden="true">🎮</span><span><strong>PlayStation lounges</strong><small>A timer per console, inside CafePOS</small></span></a></li>
           <li><a href="{p}products/sales-crm.html"><span class="dm-icon" aria-hidden="true">📞</span><span><strong>Sales CRM</strong><small>For call centers and sales teams</small></span></a></li>
           <li><a href="{p}products/excel-templates.html"><span class="dm-icon" aria-hidden="true">📊</span><span><strong>ACC30 Excel templates</strong><small>15 accounting templates, Arabic &amp; English</small></span></a></li>
-          <li><a href="{p}products/retail-pos.html"><span class="dm-icon" aria-hidden="true">🛒</span><span><strong>Retail POS</strong><small>Coming soon — register interest</small></span></a></li>
+          <li><a href="{p}products/retail-pos.html"><span class="dm-icon" aria-hidden="true">🛒</span><span><strong>Retail POS</strong><small>For supermarkets and clothing shops</small></span></a></li>
         </ul>
       </li>
       <li><a href="{p}services.html"{a_services}>Services</a></li>
@@ -131,7 +131,7 @@ FOOTER_AR = """<!-- FOOTER:START -->
           <li><a href="{p}products/cafepos.html#playstation">صالات البلايستيشن</a></li>
           <li><a href="{p}products/sales-crm.html">Sales CRM</a></li>
           <li><a href="{p}products/excel-templates.html">قوالب إكسل ACC30</a></li>
-          <li><a href="{p}products/retail-pos.html">كاشير المحلات (قريباً)</a></li>
+          <li><a href="{p}products/retail-pos.html">كاشير المحلات</a></li>
         </ul>
       </div>
       <div>
@@ -177,7 +177,7 @@ FOOTER_EN = """<!-- FOOTER:START -->
           <li><a href="{p}products/cafepos.html#playstation">PlayStation lounges</a></li>
           <li><a href="{p}products/sales-crm.html">Sales CRM</a></li>
           <li><a href="{p}products/excel-templates.html">ACC30 Excel templates</a></li>
-          <li><a href="{p}products/retail-pos.html">Retail POS (coming soon)</a></li>
+          <li><a href="{p}products/retail-pos.html">Retail POS</a></li>
         </ul>
       </div>
       <div>

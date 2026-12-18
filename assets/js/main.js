@@ -262,6 +262,15 @@
     });
   }
 
+  /* ---------- Where the contact form sends (Formspree) ----------
+     GitHub Pages can't receive forms, so the form posts to Formspree (free plan: 50 messages a month,
+     they arrive by email and in the Formspree dashboard).
+     To switch it on: make a free account at formspree.io, create a form, and paste its endpoint here, e.g.
+     'https://formspree.io/f/abcdwxyz'. The form id is not a secret (it is visible in any page that uses it),
+     but don't put an email address or any password here.
+     Left empty: the form tries Netlify Forms (only works on Netlify) and otherwise offers WhatsApp. */
+  var FORM_ENDPOINT = '';
+
   /* ---------- n8n webhook (DISABLED) ----------
      Leave this empty and nothing happens: no request is made at all. The form keeps using Netlify Forms + WhatsApp.
      To switch it on later (after the n8n subscription): paste the workflow's Production webhook URL here, e.g.
@@ -386,7 +395,20 @@
         if (ok) { form.reset(); applyService(); }
       };
       if (window.location.protocol === 'file:' || !window.fetch) { done(false); return; }
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+      var request;
+      if (FORM_ENDPOINT) {
+        // Formspree: send the fields only (no Netlify extras), and ask for a JSON answer instead of a redirect.
+        var out = new FormData();
+        data.forEach(function (v, k) { if (k !== 'bot-field' && k !== 'form-name') out.append(k, v); });
+        out.append('page', window.location.pathname);
+        out.append('_subject', 'Novatrix — ' + (fieldText(serviceSel) || 'رسالة من الموقع'));
+        request = fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: out });
+      } else {
+        // Netlify Forms (only works when the site is hosted on Netlify). Anywhere else this fails and the
+        // visitor gets the WhatsApp button with the message already written.
+        request = fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body });
+      }
+      request
         .then(function (res) { if (res.ok) notifyN8n(data); done(res.ok); })
         .catch(function () { done(false); });
     });
