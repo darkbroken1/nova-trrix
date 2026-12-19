@@ -19,7 +19,7 @@ PRICE_RE = re.compile(r"\d[\d,.]*\s*(?:ج\.م|جنيه|EGP|LE\b|L\.E)|(?:EGP|LE)
 # null it holds no amounts, so this rule passes. To publish real prices later: fill them in tools/prices.json, set
 # "prices_approved": true there, and run tools/sync_chrome.py — only then is the generated table exempt from this rule.
 # Price text anywhere else on the site is always reported.
-PRICES_BLOCK = re.compile(r"<!-- PRICES:START -->.*?<!-- PRICES:END -->", re.S)
+PRICES_BLOCK = re.compile(r"<!-- (RETAIL_)?PRICES:START -->.*?<!-- (RETAIL_)?PRICES:END -->", re.S)
 PRICES_JSON = SITE / "tools" / "prices.json"
 # Retired brand names: none of them may appear anywhere in a public page (case-insensitive).
 OLD_BRANDS = ["ox" "ivia"]  # written split so a plain grep for the old name over the repo stays empty

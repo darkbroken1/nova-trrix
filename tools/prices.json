@@ -1,40 +1,85 @@
 {
   "_readme": [
-    "CafePOS prices — the ONLY place prices live. Hossam fills them; nobody else invents numbers.",
-    "Write each price as a whole number in Egyptian pounds (e.g. 4500), or null for 'السعر قريبًا — اسألنا'.",
-    "Then run: python tools/sync_chrome.py  (rewrites the table on products/cafepos.html, pricing.html and the en/ copies).",
-    "Before publishing real prices, set \"prices_approved\" to true, otherwise tools/check_links.py reports them as price text.",
-    "The package contents mirror ../cafe_pos/app/core/modules.py PACKAGES (basic / standard / pro) — keep them in step."
+    "Package prices for CafePOS and RetailPOS: the ONLY place prices live. Hossam sets them; nobody else invents numbers.",
+    "Approved by Hossam on 2026-12-19. Whole numbers in Egyptian pounds.",
+    "After any change run: python tools/sync_chrome.py  (rewrites the PRICES block on products/cafepos.html and pricing.html,",
+    "the RETAIL_PRICES block on products/retail-pos.html and pricing.html, and the en/ copies).",
+    "A feature with \"soon\": true is shown with a 'coming soon' tag: use it for anything not yet in the released program.",
+    "While prices_approved is false, tools/check_links.py reports every amount on the site as price text."
   ],
-  "prices_approved": false,
-  "licence": {"basic": null, "standard": null, "pro": null},
-  "dashboard_subscription": {
-    "3":  {"basic": null, "standard": null, "pro": null},
-    "6":  {"basic": null, "standard": null, "pro": null},
-    "12": {"basic": null, "standard": null, "pro": null}
-  },
-  "support_yearly": {"basic": null, "standard": null, "pro": null},
+  "prices_approved": true,
 
-  "packages": {
-    "basic":    {"name": {"ar": "الأساسية", "en": "Basic"},
-                 "modules": ["core_pos"]},
-    "standard": {"name": {"ar": "المتوسطة", "en": "Standard"},
-                 "modules": ["core_pos", "multi_user", "tables", "kitchen_ticket", "expenses"]},
-    "pro":      {"name": {"ar": "الكاملة", "en": "Pro"},
-                 "modules": ["core_pos", "multi_user", "tables", "kitchen_ticket", "expenses", "advanced_reports",
-                             "excel_export", "ps_module", "kitchen_module", "inventory", "loyalty"]}
-  },
-  "modules": {
-    "core_pos":         {"ar": "البيع والمنيو والدفع والإيصالات والورديات", "en": "Selling, menu, payments, receipts and shifts"},
-    "multi_user":       {"ar": "أكتر من مستخدم بصلاحيات (كاشير ومديرين)", "en": "Extra users with permissions (cashiers, managers)"},
-    "tables":           {"ar": "الطاولات وطلبات الصالة", "en": "Tables and dine-in orders"},
-    "kitchen_ticket":   {"ar": "تذكرة للمطبخ / البار", "en": "Kitchen / bar ticket"},
-    "expenses":         {"ar": "مصروفات الوردية", "en": "Shift expenses"},
-    "advanced_reports": {"ar": "تقارير متقدمة: بالفترة والصنف والكاشير والساعة", "en": "Advanced reports: by period, item, cashier and hour"},
-    "excel_export":     {"ar": "تصدير التقارير لإكسل", "en": "Export reports to Excel"},
-    "ps_module":        {"ar": "البلايستيشن (وكمان البلياردو والبينج بونج)", "en": "PlayStation (also billiards and ping-pong)"},
-    "kitchen_module":   {"ar": "أقسام المطبخ والأوردرات المفتوحة والدليفري وتطبيقات التوصيل", "en": "Kitchen stations, open orders, delivery and delivery apps"},
-    "inventory":        {"ar": "المخزون: وصفات وتوريد وجرد وهالك وتنبيه نواقص", "en": "Stock: recipes, purchases, counts, waste, low-stock alerts"},
-    "loyalty":          {"ar": "الولاء واسترجاع العملاء على الواتساب", "en": "Loyalty and win-back on WhatsApp"}
+  "launch_offer": {"percent": 25, "shops": 10},
+
+  "products": {
+    "cafepos": {
+      "marker": "PRICES",
+      "service": "cafepos",
+      "trial_service": "cafepos-trial",
+      "renewal_yearly": 1200,
+      "extra_device": 1500,
+      "annual_subscription": 3500,
+      "packages": [
+        {"key": "cafe", "name": {"ar": "كافيه", "en": "Café"}, "price": 3500,
+         "for": {"ar": "لكافيه بيبدأ ومحتاج كاشير منظم.", "en": "For a café that wants an organised till."},
+         "features": [
+           {"ar": "الكاشير والمنيو والدفع والإيصالات", "en": "Till, menu, payments and receipts"},
+           {"ar": "الطاولات وطلبات الصالة", "en": "Tables and dine-in orders"},
+           {"ar": "الورديات والمصروفات", "en": "Shifts and expenses"},
+           {"ar": "المستخدمين والصلاحيات", "en": "Users and permissions"},
+           {"ar": "بيانات العملاء والـ CRM", "en": "Customer details and CRM"}
+         ]},
+        {"key": "pro", "name": {"ar": "برو", "en": "Pro"}, "price": 5500, "featured": true,
+         "for": {"ar": "لكافيه شغال وعايز يرجّع زباينه.", "en": "For a busy café that wants customers back."},
+         "features": [
+           {"ar": "كل اللي في باقة كافيه", "en": "Everything in Café"},
+           {"ar": "الولاء واسترجاع العملاء على الواتساب", "en": "Loyalty and WhatsApp win-back"},
+           {"ar": "واحدة تختارها: البلايستيشن مع تحكم Sonoff في الشاشات، أو المطبخ والديليفري", "en": "One of your choice: PlayStation with Sonoff screen control, or kitchen and delivery"}
+         ]},
+        {"key": "full", "name": {"ar": "الكامل", "en": "Full"}, "price": 7500,
+         "for": {"ar": "لصالة كبيرة أو كافيه بأكتر من جهاز.", "en": "For a big lounge or a café with more than one till."},
+         "features": [
+           {"ar": "كل الوحدات: البلايستيشن والمطبخ والديليفري والمخزون والتقارير المتقدمة", "en": "Every module: PlayStation, kitchen, delivery, stock and advanced reports"},
+           {"ar": "جهاز كاشير تاني", "en": "A second cashier PC"},
+           {"ar": "دعم سريع", "en": "Priority support"}
+         ]}
+      ]
+    },
+
+    "retailpos": {
+      "marker": "RETAIL_PRICES",
+      "service": "retail-pos",
+      "trial_service": "retail-pos",
+      "renewal_yearly": 900,
+      "extra_device": 1000,
+      "annual_subscription": 2500,
+      "packages": [
+        {"key": "basic", "name": {"ar": "أساسي", "en": "Basic"}, "price": 2500,
+         "for": {"ar": "لمحل بيبدأ بجهاز واحد.", "en": "For a shop starting with one till."},
+         "features": [
+           {"ar": "البيع والمرتجع بالباركود", "en": "Barcode sales and returns"},
+           {"ar": "الأصناف والمخزن", "en": "Items and stock"},
+           {"ar": "البيع الآجل والتحصيل", "en": "Sales on credit and collection"},
+           {"ar": "بيانات العملاء والـ CRM", "en": "Customer details and CRM"}
+         ]},
+        {"key": "pro", "name": {"ar": "برو", "en": "Pro"}, "price": 4000, "featured": true,
+         "for": {"ar": "لسوبر ماركت أو محل بيشتري من موردين.", "en": "For a supermarket or a shop that buys from suppliers."},
+         "features": [
+           {"ar": "كل اللي في الأساسي", "en": "Everything in Basic"},
+           {"ar": "الموردين والمشتريات", "en": "Suppliers and purchases"},
+           {"ar": "العروض والكوبونات", "en": "Offers and coupons"},
+           {"ar": "أسعار الجملة", "en": "Wholesale prices"},
+           {"ar": "الولاء", "en": "Loyalty", "soon": true}
+         ]},
+        {"key": "full", "name": {"ar": "الكامل", "en": "Full"}, "price": 6000,
+         "for": {"ar": "لمحل كبير بأكتر من جهاز.", "en": "For a big shop with more than one till."},
+         "features": [
+           {"ar": "كل اللي في برو", "en": "Everything in Pro"},
+           {"ar": "تواريخ الصلاحية", "en": "Expiry dates"},
+           {"ar": "جهاز كاشير تاني", "en": "A second cashier PC"},
+           {"ar": "عناوين الديليفري", "en": "Delivery addresses", "soon": true}
+         ]}
+      ]
+    }
   }
 }
