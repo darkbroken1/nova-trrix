@@ -64,6 +64,15 @@ def save(arr, name, quality=84):
     path = OUT / name
     Image.fromarray(arr, "RGB").save(path, "JPEG", quality=quality, optimize=True, progressive=True, subsampling=1)
     print(f"{name}: {arr.shape[1]}x{arr.shape[0]}  {path.stat().st_size / 1024:.0f} KB")
+    save_webp(path)
+
+
+def save_webp(jpg_path, quality=80):
+    """Lighter WebP copy next to the JPEG. style.css serves it through image-set() and keeps the JPEG as fallback."""
+    dest = jpg_path.with_suffix(".webp")
+    with Image.open(jpg_path) as im:
+        im.convert("RGB").save(dest, "WEBP", quality=quality, method=6)
+    print(f"  {dest.name}: {dest.stat().st_size / 1024:.0f} KB")
 
 
 def add_stars(rgb, rng, count, max_y, min_r=0.9, max_r=2.2, color=(235, 228, 255), strength=(0.25, 0.9)):
@@ -238,6 +247,11 @@ def make_login_visual(w=1000, h=1300, seed=5):
 
 
 if __name__ == "__main__":
+    import sys
+    if "--webp" in sys.argv:   # only (re)make the WebP copies of the JPEGs already there
+        for name in ("bg-ambient.jpg", "bg-cta.jpg", "login-visual.jpg"):
+            save_webp(OUT / name)
+        sys.exit(0)
     save(make_ambient(), "bg-ambient.jpg", quality=82)
     save(make_cta(), "bg-cta.jpg", quality=82)
     save(make_login_visual(), "login-visual.jpg", quality=84)

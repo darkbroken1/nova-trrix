@@ -14,6 +14,18 @@
   var ctx = canvas.getContext('2d');
   if (!ctx) { canvas.parentNode.removeChild(canvas); return; }
 
+  /* Phones / tablets (no hover) and weaker or data-saving devices get a lighter version:
+     fewer stars, ~30 fps, and the orb only shows while a finger is on the screen. */
+  var touchOnly = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
+  var conn = navigator.connection || {};
+  var lowPower = touchOnly || conn.saveData === true || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4);
+  var FRAME_MS = lowPower ? 33 : 0;
+  var MAX_STARS = lowPower ? 70 : 120;
+  /* How visible the orb is when nobody is pointing: dim on desktop so it doesn't sit on top of headlines,
+     hidden on touch screens. */
+  var IDLE_STRENGTH = touchOnly ? 0 : 0.42;
+  var running = false;
+
   var W = 0, H = 0, dpr = 1;
   var stars = [];
   var COLORS = [[255, 255, 255], [230, 222, 255], [196, 181, 253], [167, 139, 250]];
@@ -28,7 +40,7 @@
 
   function makeStars() {
     stars = [];
-    var count = Math.max(36, Math.min(120, Math.round((W * H) / 15000)));
+    var count = Math.max(36, Math.min(MAX_STARS, Math.round((W * H) / 15000)));
     for (var i = 0; i < count; i++) {
       var depth = rand(0.25, 1);
       stars.push({
@@ -54,13 +66,15 @@
   }
 
   function resize() {
+    var oldW = W, oldH = H;
     W = window.innerWidth;
     H = window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    makeStars();
+    // A phone's address bar showing / hiding only changes the height a little: keep the same stars then.
+    if (!stars.length || W !== oldW || Math.abs(H - oldH) > 160) makeStars();
     if (!pointer.active) {
       var p = idleTarget(window.performance ? performance.now() : 0);
       pointer.x = pointer.tx = p.x;
@@ -218,6 +232,9 @@
   }
 
   function frame(ts) {
+    if (!running) return;
+    requestAnimationFrame(frame);
+    if (FRAME_MS && last && ts - last < FRAME_MS - 2) return; // ~30 fps on lighter devices
     var dt = last ? Math.min(48, ts - last) : 16;
     last = ts;
 
@@ -228,15 +245,24 @@
     }
     pointer.x += (pointer.tx - pointer.x) * (1 - Math.exp(-dt / 140));
     pointer.y += (pointer.ty - pointer.y) * (1 - Math.exp(-dt / 140));
-    pointer.strength += ((pointer.active ? 1 : 0.72) - pointer.strength) * (1 - Math.exp(-dt / 260));
+    pointer.strength += ((pointer.active ? 1 : IDLE_STRENGTH) - pointer.strength) * (1 - Math.exp(-dt / 260));
     pointer.pulse *= Math.exp(-dt / 190);
 
     ctx.clearRect(0, 0, W, H);
     drawStars(ts);
     drawOrb(ts);
     drawShooting(ts, dt);
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    last = 0;
     requestAnimationFrame(frame);
   }
+  function stop() { running = false; }
+  // Nothing to draw while the tab is in the background.
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
 
   function setPointer(x, y) {
     pointer.tx = x;
@@ -271,5 +297,5 @@
 
   resize();
   nextShoot = (window.performance ? performance.now() : 0) + rand(4000, 7000);
-  requestAnimationFrame(frame);
+  if (!document.hidden) start();
 })();

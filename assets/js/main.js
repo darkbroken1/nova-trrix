@@ -469,6 +469,16 @@
         var intro = loginWa.getAttribute('data-wa-template') || '';
         loginWa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(intro + '\n' + loginId.value.trim());
       }
+      // Nothing is checked against a server yet, so don't keep the password in the page.
+      if (loginPw) {
+        loginPw.value = '';
+        loginPw.type = 'password';
+        setFieldError(loginPw, '');
+        Array.prototype.forEach.call(loginForm.querySelectorAll('[data-pw-toggle]'), function (btn) {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.setAttribute('aria-label', btn.getAttribute('data-label-show'));
+        });
+      }
       if (loginInfo) { loginInfo.hidden = false; loginInfo.focus(); }
     });
   }
